@@ -97,6 +97,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.components.staggeredEnter
+import androidx.compose.foundation.lazy.itemsIndexed
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
@@ -1119,9 +1121,9 @@ private fun ModsList(
             }
 
             val list = modsList ?: emptyList()
-            items(list) { mod ->
+            itemsIndexed(list) { index, mod ->
                 ModItemLayout(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().staggeredEnter(index),
                     mod = mod,
                     onLoad = {
                         onLoad(mod)

@@ -69,7 +69,7 @@ fun BackgroundCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.glassRim(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,
@@ -104,7 +104,7 @@ fun BackgroundCard(
     content: @Composable @UiComposable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.glassRim(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,

@@ -196,7 +196,8 @@ object MobileGluesRenderer : ConfigurableRenderer {
             id = "maxGlslCacheSize",
             title = R.string.renderer_config_mg_glslcache_title,
             description = R.string.renderer_config_mg_glslcache_desc,
-            defaultValue = ConfigScalar.IntValue(32),
+            // [Dark mod] 32 -> 128 MB：更大的 GLSL 转译缓存可减少再次进入世界 / 加载模组着色器时的编译卡顿
+            defaultValue = ConfigScalar.IntValue(128),
             emptyValue = ConfigScalar.IntValue(-1),
             target = ConfigTarget.JsonField("maxGlslCacheSize")
         )

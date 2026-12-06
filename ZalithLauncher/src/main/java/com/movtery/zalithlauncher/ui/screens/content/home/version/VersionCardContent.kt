@@ -62,6 +62,13 @@ import com.movtery.cardgrid.model.CardSize
 import com.movtery.cardgrid.model.CardSizeClass
 import com.movtery.cardgrid.model.CardState
 import com.movtery.zalithlauncher.R
+import androidx.compose.material3.ButtonDefaults
+import com.movtery.zalithlauncher.ui.components.glassTint
+import com.movtery.zalithlauncher.ui.components.liquidGlass
+import com.movtery.zalithlauncher.ui.components.LocalLiquidGlassEnabled
+import com.movtery.zalithlauncher.ui.components.breathing
+import com.movtery.zalithlauncher.ui.components.springPress
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.ui.components.LittleTextLabel
 import com.movtery.zalithlauncher.ui.components.MarqueeText
@@ -421,7 +428,21 @@ private fun CardTexts(
 @Composable
 private fun TextLaunchButton(version: Version, modifier: Modifier = Modifier) {
     val onLaunch = LocalHomeCardLauncher.current
-    Button(onClick = { onLaunch(version) }, modifier = modifier) {
+    val interaction = remember { MutableInteractionSource() }
+    val glass = LocalLiquidGlassEnabled.current
+    Button(
+        onClick = { onLaunch(version) },
+        modifier = modifier
+            .breathing()
+            .then(
+                if (glass) Modifier.liquidGlass(cornerRadius = 50.dp, interactionSource = interaction, refractDp = 8.dp)
+                else Modifier.springPress(interaction)
+            ),
+        interactionSource = interaction,
+        colors = if (glass) ButtonDefaults.buttonColors(
+            containerColor = glassTint(MaterialTheme.colorScheme.primary, 0.7f)
+        ) else ButtonDefaults.buttonColors()
+    ) {
         Icon(
             modifier = Modifier.size(16.dp),
             painter = painterResource(R.drawable.ic_play_arrow_filled),
@@ -438,9 +459,11 @@ private fun TextLaunchButton(version: Version, modifier: Modifier = Modifier) {
 @Composable
 private fun CompactLaunchButton(version: Version, modifier: Modifier = Modifier) {
     val onLaunch = LocalHomeCardLauncher.current
+    val interaction = remember { MutableInteractionSource() }
     Button(
         onClick = { onLaunch(version) },
-        modifier = modifier,
+        modifier = modifier.springPress(interaction),
+        interactionSource = interaction,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
     ) {
         Icon(
@@ -460,9 +483,11 @@ private fun CompactLaunchButton(version: Version, modifier: Modifier = Modifier)
 @Composable
 private fun IconLaunchButton(version: Version, modifier: Modifier = Modifier) {
     val onLaunch = LocalHomeCardLauncher.current
+    val interaction = remember { MutableInteractionSource() }
     Button(
         onClick = { onLaunch(version) },
-        modifier = modifier,
+        modifier = modifier.springPress(interaction),
+        interactionSource = interaction,
         shape = CircleShape,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
     ) {

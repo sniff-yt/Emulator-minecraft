@@ -249,8 +249,32 @@ class GameLauncher(
 
     override fun progressFinalUserArgs(args: MutableList<String>, ramAllocation: Int) {
         super.progressFinalUserArgs(args, version.getRamAllocation(activity))
+        addDefaultGcArgs(args)
         if (Renderers.isCurrentRendererValid()) {
             args.add("-Dorg.lwjgl.opengl.libname=${getGameRendererLibrary(version, configuredRenderer)}")
+        }
+    }
+
+    /**
+     * [Dark mod] 默认 GC 调优，减少游戏内因 GC 停顿造成的卡顿。
+     * 仅在 Java 17+ 且用户自定义 JVM 参数中没有选择 GC / 设置停顿目标时添加，用户参数始终优先。
+     * G1 在 JDK 17+ 中本就是服务器级机器的默认 GC，这里只是显式启用并给出更适合客户端的停顿目标。
+     */
+    private fun addDefaultGcArgs(args: MutableList<String>) {
+        if (runtime.javaVersion < 17) return
+        val userChoseGc = args.any { arg ->
+            (arg.startsWith("-XX:+Use") && arg.endsWith("GC")) ||
+                    arg.startsWith("-XX:MaxGCPauseMillis") ||
+                    arg.startsWith("-XX:+UseZGC") || arg.startsWith("-XX:+UseShenandoahGC")
+        }
+        if (userChoseGc) return
+        args.add("-XX:+UseG1GC")
+        // 客户端更看重单次停顿时长，默认 200ms 对 60fps 帧时间（16.7ms）而言过长
+        args.add("-XX:MaxGCPauseMillis=50")
+        args.add("-XX:+ParallelRefProcEnabled")
+        // 一些模组在加载时调用 System.gc()，会触发长时间 Full GC
+        if (args.none { it.startsWith("-XX:+ExplicitGCInvokesConcurrent") || it.startsWith("-XX:-DisableExplicitGC") }) {
+            args.add("-XX:+DisableExplicitGC")
         }
     }
 

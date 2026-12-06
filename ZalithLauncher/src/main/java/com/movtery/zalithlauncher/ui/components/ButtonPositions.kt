@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -82,15 +83,23 @@ private fun PositionButtonBase(
     content: @Composable RowScope.() -> Unit
 ) {
     val shape = rememberButtonPosShape(position)
+    val interaction = remember { MutableInteractionSource() }
+    val glass = LocalLiquidGlassEnabled.current
     CompositionLocalProvider(
         LocalMinimumInteractiveComponentSize provides 0.dp,
         LocalTextStyle provides MaterialTheme.typography.labelLarge
     ) {
         Surface(
-            modifier = modifier.semantics { role = Role.Button },
+            modifier = modifier
+                .then(
+                    if (glass) Modifier.liquidGlass(cornerRadius = 50.dp, interactionSource = interaction, clipShape = shape)
+                    else Modifier.springPress(interaction, pressedScale = 0.96f)
+                )
+                .semantics { role = Role.Button },
             shape = shape,
             onClick = onClick,
-            color = containerColor,
+            interactionSource = interaction,
+            color = if (glass) glassTint(containerColor) else containerColor,
             contentColor = contentColor,
             tonalElevation = 0.dp,
             shadowElevation = shadowElevation,

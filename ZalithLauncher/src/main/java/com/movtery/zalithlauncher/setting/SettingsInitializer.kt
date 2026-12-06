@@ -72,6 +72,9 @@ fun findBestRAMAllocation(context: Context): Int {
         deviceRam < 3064 -> 936
         deviceRam < 4096 -> 1144
         deviceRam < 6144 -> 1536
-        else -> 2048 //Default RAM allocation for 64 bits
+        // [Dark mod] 8GB 及以上设备：Minecraft 26.x + Fabric 模组在 2GB 堆下 GC 频繁、容易卡顿
+        deviceRam < 7168 -> 2048
+        deviceRam < 10240 -> 3072
+        else -> 4096
     }
 }

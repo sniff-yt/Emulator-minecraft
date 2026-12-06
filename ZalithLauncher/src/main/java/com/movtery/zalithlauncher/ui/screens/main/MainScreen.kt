@@ -83,6 +83,7 @@ import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
+import com.movtery.zalithlauncher.ui.components.AuroraBackground
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.TextRailItem
 import com.movtery.zalithlauncher.ui.guide.sendStartGuideOnce
@@ -170,6 +171,13 @@ fun MainScreen(
         color = backgroundColor,
         contentColor = onBackgroundColor()
     ) {
+        // [Dark mod] 无自定义背景时，主界面绘制缓慢流动的柔和光晕（独立图层，系统关闭动画时静止）
+        if (!isBackgroundValid) {
+            AuroraBackground(
+                primary = MaterialTheme.colorScheme.primary,
+                secondary = MaterialTheme.colorScheme.tertiary
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()

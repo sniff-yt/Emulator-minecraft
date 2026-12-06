@@ -31,6 +31,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
+import com.movtery.zalithlauncher.ui.components.LocalLiquidGlassEnabled
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -336,6 +338,8 @@ class MainActivity : BaseAppCompatActivity() {
         )
 
         setContent {
+            // [Dark mod] liquid glass styling only in the launcher activity (never in the game activity)
+            CompositionLocalProvider(LocalLiquidGlassEnabled provides true) {
             ZalithLauncherTheme(
                 backgroundViewModel = backgroundViewModel,
                 festivals = festivals
@@ -556,6 +560,7 @@ class MainActivity : BaseAppCompatActivity() {
                         vulkanCheckerViewModel.resumeCont()
                     }
                 )
+            }
             }
         }
     }

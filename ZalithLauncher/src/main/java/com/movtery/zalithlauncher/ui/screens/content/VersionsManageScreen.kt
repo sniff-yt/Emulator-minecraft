@@ -76,6 +76,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.components.staggeredEnter
+import androidx.compose.foundation.lazy.itemsIndexed
 import com.movtery.zalithlauncher.game.path.GamePathManager
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionComparator
@@ -547,11 +549,12 @@ private fun VersionsLayout(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         state = listState,
                     ) {
-                        items(versions, key = { it.toString() }) { version ->
+                        itemsIndexed(versions, key = { _, it -> it.toString() }) { index, version ->
                             VersionItemLayout(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .animateItem(),
+                                    .animateItem()
+                                    .staggeredEnter(index),
                                 version = version,
                                 selected = version == currentVersion,
                                 submitError = submitError,
