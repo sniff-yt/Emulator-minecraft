@@ -54,6 +54,7 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.notification.NotificationManager
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.base.VersionViewModelStoreScope
+import com.movtery.zalithlauncher.ui.components.darkRailGlass
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.animated
@@ -179,10 +180,11 @@ private fun TabMenu(
     val scrollState = rememberScrollState()
     Column(
         modifier = modifier
-            .fadeEdge(scrollState)
-            .width(IntrinsicSize.Min)
             .padding(start = 8.dp)
             .animated(ctx, from = AnimatedDirection.Left)
+            .darkRailGlass() // [Dark mod] frosted glass rail
+            .fadeEdge(scrollState)
+            .width(IntrinsicSize.Min)
             .verticalScroll(scrollState),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

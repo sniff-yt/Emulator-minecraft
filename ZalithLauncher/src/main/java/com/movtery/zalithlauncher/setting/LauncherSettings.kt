@@ -76,6 +76,16 @@ object LauncherSettings : SettingsRegistry() {
     val launcherSwapAnimEnabled = boolSetting("launcherSwapAnimEnabled", true)
 
     /**
+     * [Dark mod] 毛玻璃界面（背景模糊 + 半透明面板 + 弹性动效）
+     */
+    val darkGlassUi = boolSetting("darkGlassUi", true)
+
+    /**
+     * [Dark mod] 动态极光背景（游戏中 / 省电模式下自动暂停）
+     */
+    val darkAnimatedBackground = boolSetting("darkAnimatedBackground", true)
+
+    /**
      * 动画速度
      */
     val launcherAnimateSpeedLevel = intSetting("launcherAnimateSpeedLevel", 10, 1..30)

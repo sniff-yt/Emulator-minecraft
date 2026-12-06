@@ -325,6 +325,32 @@ fun LauncherSettingsScreen(
                 }
             }
 
+            //[Dark mod] Zalith Dark 外观
+            AnimatedItem { ctx ->
+                SettingsCardColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx)
+                ) {
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Top,
+                        unit = LauncherSettings.darkGlassUi,
+                        title = stringResource(R.string.settings_dark_glass_title),
+                        summary = stringResource(R.string.settings_dark_glass_summary)
+                    )
+
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Bottom,
+                        unit = LauncherSettings.darkAnimatedBackground,
+                        title = stringResource(R.string.settings_dark_animated_background_title),
+                        summary = stringResource(R.string.settings_dark_animated_background_summary),
+                        enabled = LauncherSettings.darkGlassUi.state,
+                    )
+                }
+            }
+
             //动画设置板块
             AnimatedItem { ctx ->
                 SettingsCardColumn(

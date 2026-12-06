@@ -29,7 +29,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -62,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -84,6 +87,11 @@ import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.AuroraBackground
+import com.movtery.zalithlauncher.ui.components.DarkAuroraBackground
+import com.movtery.zalithlauncher.ui.components.LocalDarkHazeState
+import com.movtery.zalithlauncher.ui.components.LocalLiquidGlassEnabled
+import com.movtery.zalithlauncher.ui.components.darkGlassPanel
+import dev.chrisbanes.haze.hazeSource
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.TextRailItem
 import com.movtery.zalithlauncher.ui.guide.sendStartGuideOnce
@@ -166,26 +174,49 @@ fun MainScreen(
         backgroundColor().copy(alpha = launcherBackgroundOpacity)
     } else backgroundColor()
 
+    val glassUi = LocalLiquidGlassEnabled.current
+    val hazeState = LocalDarkHazeState.current
+
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = backgroundColor,
+        color = Color.Transparent,
         contentColor = onBackgroundColor()
     ) {
-        // [Dark mod] 无自定义背景时，主界面绘制缓慢流动的柔和光晕（独立图层，系统关闭动画时静止）
-        if (!isBackgroundValid) {
-            AuroraBackground(
-                primary = MaterialTheme.colorScheme.primary,
-                secondary = MaterialTheme.colorScheme.tertiary
-            )
+        // [Dark mod] backdrop layer: base colour + aurora. It is the frosted glass source, so it must stay
+        // a sibling *below* the content column (a haze source must never contain a glass panel).
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(if (hazeState != null) Modifier.hazeSource(hazeState, zIndex = 1f) else Modifier)
+                .background(backgroundColor)
+        ) {
+            if (!isBackgroundValid) {
+                if (glassUi) {
+                    DarkAuroraBackground(animate = LauncherSettings.darkAnimatedBackground.state)
+                } else {
+                    AuroraBackground(
+                        primary = MaterialTheme.colorScheme.primary,
+                        secondary = MaterialTheme.colorScheme.tertiary
+                    )
+                }
+            }
         }
         Column(
             modifier = Modifier
                 .fillMaxSize()
         ) {
             TopBar(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(40.dp),
+                modifier = if (glassUi) {
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 6.dp, end = 6.dp, top = 4.dp)
+                        .height(40.dp)
+                        .darkGlassPanel(RoundedCornerShape(20.dp), cornerRadius = 20.dp)
+                } else {
+                    Modifier
+                        .fillMaxWidth()
+                        .height(40.dp)
+                },
                 mainScreenKey = mainScreenKey,
                 inLauncherScreen = inLauncherScreen,
                 taskRunning = taskRunning,
@@ -271,6 +302,8 @@ private fun <E: TitledNavKey> TopBar(
     changeExpandedState: () -> Unit,
 ) {
     val festivals = LocalFestivals.current
+    val context = LocalContext.current
+    val isDarkBuild = remember(context) { context.packageName.endsWith(".dark") }
 
     val inMultiplayerScreen = mainScreenKey is NormalNavKey.Multiplayer
     val inDownloadScreen = mainScreenKey is NestedNavKey.Download
@@ -351,7 +384,8 @@ private fun <E: TitledNavKey> TopBar(
                 if (parent == null) {
                     if (festivals.isEmpty()) {
                         Text(
-                            text = BuildKeys.LAUNCHER_IDENTIFIER,
+                            // [Dark mod] own name in the title bar of the Dark build
+                            text = if (isDarkBuild) "Zalith Dark" else BuildKeys.LAUNCHER_IDENTIFIER,
                             style = style,
                             softWrap = softWarp,
                             maxLines = maxLines

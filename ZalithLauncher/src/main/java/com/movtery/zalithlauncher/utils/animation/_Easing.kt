@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.utils.animation
 
 import androidx.compose.animation.core.Easing
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.pow
 
 /**
@@ -50,4 +51,15 @@ val EnterTranslateEasing = Easing { fraction ->
     //进场位移第二段曲线
     val second = 11f * EaseOutBack(3).transform(fraction)
     (first + second) / 16f
+}
+/**
+ * [Dark mod] 弹簧缓动：阻尼振荡（约 15% 过冲 + 一次轻微回弹），用于"Zalith Dark"玻璃界面的进场位移。
+ * f(0) = 0, f(1) ≈ 1（残差 < 0.3%，最后一帧强制为 1）
+ */
+val DarkSpringEasing = Easing { fraction ->
+    when {
+        fraction <= 0f -> 0f
+        fraction >= 1f -> 1f
+        else -> 1f - exp(-6f * fraction) * cos(3.2f * Math.PI.toFloat() * fraction)
+    }
 }

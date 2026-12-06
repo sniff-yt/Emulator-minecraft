@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import com.movtery.zalithlauncher.viewmodel.influencedByBackground
 
 /**
@@ -44,6 +45,10 @@ fun influencedByBackgroundColor(
     influencedAlpha: Float = LauncherSettings.launcherBackgroundOpacity.state.toFloat() / 100f,
     enabled: Boolean = true
 ): Color {
+    // [Dark mod] glass UI without a custom wallpaper: panels become see-through over the aurora / blur
+    if (enabled && LocalDarkGlassTint.current && LocalBackgroundViewModel.current?.isValid != true) {
+        return color.copy(alpha = color.alpha * darkGlassAlpha())
+    }
     return influencedByBackground(
         value = color,
         influenced = color.copy(alpha = influencedAlpha),

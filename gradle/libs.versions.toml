@@ -16,6 +16,7 @@ coreSplashscreen = "1.2.0"
 desugarJdkLibs = "2.1.5"
 editorBom = "0.24.7"
 fishnet = "1.1.0"
+haze = "2.2.0"
 gson = "2.15.0"
 jetbrainsAnnotations = "26.1.0"
 kotlin = "2.4.21"
@@ -69,6 +70,8 @@ editor = { module = "io.github.rosemoe:editor" }
 editor-bom = { module = "io.github.rosemoe:editor-bom", version.ref = "editorBom" }
 editor-language-textmate = { module = "io.github.rosemoe:language-textmate" }
 fishnet = { module = "io.github.kyant0:fishnet", version.ref = "fishnet" }
+haze-core = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

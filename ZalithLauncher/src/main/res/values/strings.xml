@@ -3222,4 +3222,9 @@
     <string name="note_weaver_room_size">Room size</string>
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
+    <!-- [Dark mod] Zalith Dark look -->
+    <string name="settings_dark_glass_title">Frosted glass look (Zalith Dark)</string>
+    <string name="settings_dark_glass_summary">See-through, blurred panels over an animated background, with springy page transitions. Blur needs Android 12+ and turns itself off in battery saver. Turn this off for the stock look.</string>
+    <string name="settings_dark_animated_background_title">Animated background</string>
+    <string name="settings_dark_animated_background_summary">Slowly moving aurora behind the launcher (about 18 fps). It always pauses while you play and in battery saver. Turn off for a still background.</string>
 </resources>

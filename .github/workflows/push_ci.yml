@@ -43,10 +43,15 @@ jobs:
           find ./artifacts -name "*.apk" -type f -exec cp {} ./apks/ \;
           ls -la apks
           test "$(ls apks | wc -l)" -gt 0
-          tag="dark-build-${GITHUB_RUN_NUMBER}"
+          # next free build number (manual re-runs of this workflow must not skip numbers)
+          last=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName -q '.[].tagName' \
+            | sed -n 's/^dark-build-\([0-9][0-9]*\)$/\1/p' | sort -n | tail -1)
+          n=$(( ${last:-0} + 1 ))
+          while gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/dark-build-$n" >/dev/null 2>&1; do n=$((n + 1)); done
+          tag="dark-build-$n"
           sha="${GITHUB_SHA::7}"
           gh release create "$tag" apks/*.apk \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Zalith Launcher 2 Dark build ${GITHUB_RUN_NUMBER} (${sha})" \
+            --title "Zalith Dark build ${n} (${sha})" \
             --notes "Automated Release build from commit ${GITHUB_SHA}. Use the arm64-v8a APK on a 64-bit ARM phone. Signed with the public debug key, package com.movtery.zalithlauncher.v2.dark. Untested on a real device."

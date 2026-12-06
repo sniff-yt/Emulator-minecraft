@@ -18,20 +18,31 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import android.os.Build
+import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.movtery.zalithlauncher.ui.base.FullScreenAppCompatActivity
+import java.util.function.Consumer
+import kotlin.math.min
 
 private fun DialogProperties.toFullSpanProperties(): DialogProperties = DialogProperties(
     dismissOnBackPress = dismissOnBackPress,
@@ -55,7 +66,15 @@ fun AppDialog(
         properties = properties.toFullSpanProperties()
     ) {
         DialogFullScreenEffect()
-        content()
+        // [Dark mod] blur whatever is behind the dialog window (Android 12+, when the system allows it)
+        val blurBehind = dialogBlurBehindEffect()
+        CompositionLocalProvider(
+            // dialogs never sample the launcher's backdrop; see-through panels only when the window blur works
+            LocalDarkHazeState provides null,
+            LocalDarkGlassTint provides (LocalDarkGlassTint.current && blurBehind)
+        ) {
+            content()
+        }
     }
 }
 
@@ -80,6 +99,7 @@ fun AppAlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             DialogFullScreenEffect()
+            dialogBlurBehindEffect()
             confirmButton()
         },
         modifier = modifier,
@@ -107,4 +127,49 @@ private fun DialogFullScreenEffect() {
         val detach = activity.attachDialogWindow(window)
         onDispose { detach() }
     }
+}
+
+/**
+ * [Dark mod] Cross-window blur behind a launcher dialog.
+ * Android 12+ only, and only while the system reports cross-window blur as enabled (it is switched off
+ * in battery saver, by some vendor ROMs, and when the device does not support it); otherwise the normal
+ * dim stays. Never runs in the game activity (glass is off there).
+ * @return whether the blur is currently applied
+ */
+@Composable
+private fun dialogBlurBehindEffect(): Boolean {
+    if (!LocalLiquidGlassEnabled.current) return false
+    val view = LocalView.current
+    val density = LocalDensity.current
+    var applied by remember { mutableStateOf(false) }
+    DisposableEffect(view) {
+        val window = (view.parent as? DialogWindowProvider)?.window
+        if (window == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return@DisposableEffect onDispose { }
+        }
+        val windowManager = view.context.getSystemService(WindowManager::class.java)
+            ?: return@DisposableEffect onDispose { }
+        val radiusPx = with(density) { 36.dp.roundToPx() }
+        val originalDim = window.attributes.dimAmount
+        val listener = Consumer<Boolean> { enabled ->
+            runCatching {
+                if (enabled) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                }
+                val attrs = window.attributes
+                attrs.blurBehindRadius = if (enabled) radiusPx else 0
+                attrs.dimAmount = if (enabled) min(originalDim, 0.35f) else originalDim
+                window.attributes = attrs
+                applied = enabled
+            }
+        }
+        val added = runCatching { windowManager.addCrossWindowBlurEnabledListener(listener) }.isSuccess
+        listener.accept(windowManager.isCrossWindowBlurEnabled)
+        onDispose {
+            if (added) runCatching { windowManager.removeCrossWindowBlurEnabledListener(listener) }
+        }
+    }
+    return applied
 }

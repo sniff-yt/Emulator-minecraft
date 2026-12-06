@@ -29,12 +29,15 @@ import androidx.compose.material3.CardElevation
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.UiComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
+import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.cardTitleColor
@@ -49,6 +52,19 @@ private fun flatCardElevation() = CardDefaults.cardElevation(
     draggedElevation = 0.dp,
     disabledElevation = 0.dp
 )
+
+/**
+ * [Dark mod] frosted glass behind a background card. Skipped when the card opts out of background
+ * influence, or when upstream's own wallpaper glass (custom background + "glass" blur type) is active.
+ */
+@Composable
+private fun Modifier.darkCardGlass(shape: Shape, blur: Int, influencedByBackground: Boolean): Modifier {
+    if (!influencedByBackground) return this
+    val upstreamGlass = LocalBackgroundViewModel.current?.isValid == true &&
+            LauncherSettings.backgroundBlurType.state != BackgroundBlur.Background &&
+            blur > 0
+    return if (upstreamGlass) this else this.darkGlass(shape)
+}
 
 /**
  * 背景卡片组件，
@@ -69,16 +85,18 @@ fun BackgroundCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier.glassRim(shape),
+        modifier = modifier.darkCardGlass(shape, blur, influencedByBackground).glassRim(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,
         border = border,
     ) {
-        Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
-            content = content
-        )
+        CompositionLocalProvider(LocalInsideDarkGlass provides true) {
+            Column(
+                modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+                content = content
+            )
+        }
     }
 }
 
@@ -104,7 +122,7 @@ fun BackgroundCard(
     content: @Composable @UiComposable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier.glassRim(shape),
+        modifier = modifier.darkCardGlass(shape, blur, influencedByBackground).glassRim(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,
@@ -112,10 +130,12 @@ fun BackgroundCard(
         onClick = onClick,
         enabled = enabled,
     ) {
-        Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
-            content = content
-        )
+        CompositionLocalProvider(LocalInsideDarkGlass provides true) {
+            Column(
+                modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+                content = content
+            )
+        }
     }
 }
 

@@ -259,7 +259,7 @@ android {
                 signingConfig = signingConfigs.getByName("debugBuild")
                 applicationIdSuffix = ".dark"
                 versionNameSuffix = "-dark"
-                manifestPlaceholders["launcher_name"] = "$launcherAPPName Dark"
+                manifestPlaceholders["launcher_name"] = "Zalith Dark"
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -496,6 +496,9 @@ dependencies {
     implementation(libs.maven.artifact)
     implementation(libs.mmkv)
     implementation(libs.fishnet)
+    // [Dark mod] backdrop blur for the frosted glass launcher UI (Apache-2.0)
+    implementation(libs.haze.core)
+    implementation(libs.haze.blur)
     implementation(libs.process.phoenix)
     implementation(libs.lunarcalendar)
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))

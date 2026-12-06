@@ -31,7 +31,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
+import com.movtery.zalithlauncher.ui.components.LocalDarkGlassTint
+import com.movtery.zalithlauncher.ui.components.LocalDarkHazeState
 import com.movtery.zalithlauncher.ui.components.LocalLiquidGlassEnabled
+import com.movtery.zalithlauncher.ui.components.rememberPowerSaveMode
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -338,8 +343,17 @@ class MainActivity : BaseAppCompatActivity() {
         )
 
         setContent {
-            // [Dark mod] liquid glass styling only in the launcher activity (never in the game activity)
-            CompositionLocalProvider(LocalLiquidGlassEnabled provides true) {
+            // [Dark mod] "Zalith Dark" glass UI only in the launcher activity (never in the game activity).
+            // Settings > Launcher can turn it off; battery saver / Android < 12 keep the look but skip real blur.
+            val darkGlassOn = LauncherSettings.darkGlassUi.state
+            val darkPowerSave = rememberPowerSaveMode()
+            val darkHazeState = rememberHazeState()
+            val darkBlurActive = darkGlassOn && !darkPowerSave && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            CompositionLocalProvider(
+                LocalLiquidGlassEnabled provides darkGlassOn,
+                LocalDarkGlassTint provides darkGlassOn,
+                LocalDarkHazeState provides (if (darkBlurActive) darkHazeState else null)
+            ) {
             ZalithLauncherTheme(
                 backgroundViewModel = backgroundViewModel,
                 festivals = festivals
@@ -352,7 +366,10 @@ class MainActivity : BaseAppCompatActivity() {
                     nextTip = { NextTipLabel(it) }
                 ) {
                     Background(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            // [Dark mod] wallpaper layer feeds the frosted glass (sibling of MainScreen, never a parent)
+                            .then(if (darkBlurActive) Modifier.hazeSource(darkHazeState, zIndex = 0f) else Modifier),
                         viewModel = backgroundViewModel
                     )
 

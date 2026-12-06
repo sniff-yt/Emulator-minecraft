@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.utils.animation.EaseOutFluent
+import com.movtery.zalithlauncher.utils.animation.DarkSpringEasing
 import com.movtery.zalithlauncher.utils.animation.EnterTranslateEasing
 import com.movtery.zalithlauncher.utils.animation.SwapTimeline
 
@@ -61,7 +62,9 @@ class AnimatedContext(
     val progress: State<Float>,
     val alphaProgress: State<Float>,
     val distanceScale: State<Float>,
-    val defaultDirection: AnimatedDirection
+    val defaultDirection: AnimatedDirection,
+    /** [Dark mod] springy scale-in with the glass UI */
+    val springScale: Boolean = false
 )
 
 /**
@@ -101,8 +104,9 @@ private fun rememberAnimatedContext(
         isVisible = isVisible,
         index = index
     )
-    return remember(progress, alphaProgress, distanceScale) {
-        AnimatedContext(progress, alphaProgress, distanceScale, defaultDirection)
+    val springScale = LocalLiquidGlassEnabled.current
+    return remember(progress, alphaProgress, distanceScale, springScale) {
+        AnimatedContext(progress, alphaProgress, distanceScale, defaultDirection, springScale)
     }
 }
 
@@ -151,6 +155,15 @@ fun Modifier.animated(
         translationY = 0f
     }
     alpha = if (fade) ctx.alphaProgress.value else 1f
+    if (ctx.springScale) {
+        //[Dark mod] 弹簧缩放：随进场进度从 0.92 放大，过冲时略大于 1 再回落
+        val s = (0.92f + 0.08f * progress).coerceIn(0.85f, 1.04f)
+        scaleX = s
+        scaleY = s
+    } else {
+        scaleX = 1f
+        scaleY = 1f
+    }
 }
 
 @Composable
@@ -160,11 +173,15 @@ private fun swapAnimateProgressAsState(
     extraDelayMillis: Int
 ): State<Float> {
     if (SwapTimeline.isSwapClosed()) return rememberUpdatedState(newValue = 1f)
+    val spring = LocalLiquidGlassEnabled.current
     val spec: TweenSpec<Float> = if (isVisible) {
         tween(
-            durationMillis = SwapTimeline.swapTime(SwapTimeline.ENTER_ITEM),
+            //[Dark mod] 玻璃界面使用更长的弹簧曲线（过冲后回弹）
+            durationMillis = SwapTimeline.swapTime(
+                if (spring) SwapTimeline.ENTER_ITEM * 3 / 2 else SwapTimeline.ENTER_ITEM
+            ),
             delayMillis = SwapTimeline.enterStagger(index) + SwapTimeline.swapTime(extraDelayMillis),
-            easing = EnterTranslateEasing
+            easing = if (spring) DarkSpringEasing else EnterTranslateEasing
         )
     } else {
         tween(
