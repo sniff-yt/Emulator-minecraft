@@ -156,7 +156,8 @@ half4 main(float2 coord) {
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 private class GlassShaderHolder {
-    val shader = RuntimeShader(GLASS_AGSL)
+    /** null if the AGSL fails to compile on this device; the control then renders without the lens */
+    val shader: RuntimeShader? = runCatching { RuntimeShader(GLASS_AGSL) }.getOrNull()
 }
 
 /**
@@ -199,18 +200,20 @@ fun Modifier.liquidGlass(
                 scaleY = s
                 this.shape = glassShape
                 clip = true
-                if (size.width > 0f && size.height > 0f) {
-                    val sh = holder.shader
-                    sh.setFloatUniform("size", size.width, size.height)
-                    sh.setFloatUniform("radius", radiusPx)
-                    sh.setFloatUniform("bevel", bevelPx)
-                    sh.setFloatUniform("refract", refractPx)
-                    sh.setFloatUniform("rim", rim)
-                    sh.setFloatUniform("topRefl", topReflection)
-                    sh.setFloatUniform("press", press.coerceIn(0f, 1.3f))
-                    renderEffect = RenderEffect
-                        .createRuntimeShaderEffect(sh, "content")
-                        .asComposeRenderEffect()
+                val sh = holder.shader
+                if (sh != null && size.width > 0f && size.height > 0f) {
+                    renderEffect = runCatching {
+                        sh.setFloatUniform("size", size.width, size.height)
+                        sh.setFloatUniform("radius", radiusPx)
+                        sh.setFloatUniform("bevel", bevelPx)
+                        sh.setFloatUniform("refract", refractPx)
+                        sh.setFloatUniform("rim", rim)
+                        sh.setFloatUniform("topRefl", topReflection)
+                        sh.setFloatUniform("press", press.coerceIn(0f, 1.3f))
+                        RenderEffect
+                            .createRuntimeShaderEffect(sh, "content")
+                            .asComposeRenderEffect()
+                    }.getOrNull()
                 }
             }
     } else {
