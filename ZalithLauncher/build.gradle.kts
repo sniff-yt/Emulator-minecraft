@@ -34,6 +34,10 @@ val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? Str
 
 val projectArch: String = System.getProperty("arch", "all")
 
+// [Dark mod] 是否具备官方 release 签名密码
+val hasOfficialReleaseKey: Boolean =
+    !System.getenv("STORE_PASSWORD").isNullOrBlank() || File(rootDir, ".store_password.txt").isFile
+
 fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? = null): String {
     val key = System.getenv(envKey)
     return key ?: fileName?.let {
@@ -247,7 +251,16 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("releaseBuild")
+            // [Dark mod] 没有官方签名密码（fork / CI 无 secrets）时，release 使用仓库内的 debug 密钥签名，
+            // 并改用独立包名，避免与官方版签名冲突，可与官方版共存安装
+            if (hasOfficialReleaseKey) {
+                signingConfig = signingConfigs.getByName("releaseBuild")
+            } else {
+                signingConfig = signingConfigs.getByName("debugBuild")
+                applicationIdSuffix = ".dark"
+                versionNameSuffix = "-dark"
+                manifestPlaceholders["launcher_name"] = "$launcherAPPName Dark"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

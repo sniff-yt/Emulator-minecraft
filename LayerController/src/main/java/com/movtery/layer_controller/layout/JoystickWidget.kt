@@ -57,12 +57,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.movtery.layer_controller.data.JoystickDirection
 import com.movtery.layer_controller.event.EventHandler
 import com.movtery.layer_controller.observable.DefaultObservableJoystickStyle
 import com.movtery.layer_controller.observable.ObservableControlLayer
 import com.movtery.layer_controller.observable.ObservableJoystickData
-import com.movtery.layer_controller.observable.ObservableJoystickData.Companion.calculateDirection
 import com.movtery.layer_controller.observable.ObservableJoystickData.Companion.clampToRegion
 import com.movtery.layer_controller.observable.ObservableJoystickData.Companion.toRegion
 import com.movtery.layer_controller.observable.ObservableJoystickStyle
@@ -121,15 +119,6 @@ internal fun JoystickWidgetRenderer(
     }
     val currentJoystickColor = remember(themeConfig.joystickColor, alpha) {
         themeConfig.joystickColor.applyAlpha(alpha)
-    }
-    val currentJoystickCanLockColor = remember(themeConfig.joystickCanLockColor, alpha) {
-        themeConfig.joystickCanLockColor.applyAlpha(alpha)
-    }
-    val currentJoystickLockedColor = remember(themeConfig.joystickLockedColor, alpha) {
-        themeConfig.joystickLockedColor.applyAlpha(alpha)
-    }
-    val currentLockMarkColor = remember(themeConfig.lockMarkColor, alpha) {
-        themeConfig.lockMarkColor.applyAlpha(alpha)
     }
     val currentBorderColor = remember(themeConfig.borderColor, alpha) {
         themeConfig.borderColor.applyAlpha(alpha)
@@ -252,26 +241,13 @@ internal fun JoystickWidgetRenderer(
                 // 摇杆头
                 drawJoystick(
                     outline = cache.knobOutline,
-                    color = when {
-                        data.isLocked -> currentJoystickLockedColor
-                        data.canLockState -> currentJoystickCanLockColor
-                        else -> currentJoystickColor
-                    },
+                    color = currentJoystickColor,
                     center = Offset(
                         bgCenter.x + data.knobOffset.x,
                         bgCenter.y + data.knobOffset.y
                     ),
                     size = cache.knobSize
                 )
-
-                // 绘制锁定标记
-                if (data.isLocked) {
-                    drawCircle(
-                        color = currentLockMarkColor,
-                        center = Offset(bgCenter.x, 0f),
-                        radius = 4f
-                    )
-                }
             }
 
             DisposableEffect(Unit) {
@@ -396,7 +372,6 @@ fun JoystickStyleWidget(
     style: ObservableJoystickStyle,
     widgetSize: Dp = 120.dp,
     deadZoneRatio: Float = 0.5f,
-    lockThreshold: Float = 0.3f,
 ) {
     val theme = if (isDarkTheme) style.darkStyle else style.lightStyle
 
@@ -451,22 +426,7 @@ fun JoystickStyleWidget(
         Offset(backgroundSizePx / 2, backgroundSizePx / 2)
     }
 
-    val deadZoneRadius = remember(backgroundSizePx, deadZoneRatio) {
-        backgroundSizePx * deadZoneRatio / 2
-    }
-
-    val lockThresholdPx = remember(backgroundSizePx, lockThreshold) {
-        backgroundSizePx * lockThreshold
-    }
-
-    val lockPosition = remember(centerPoint) {
-        Offset(centerPoint.x, 0f)
-    }
-
     var joystickPosition by remember { mutableStateOf(centerPoint) }
-    var isLocked by remember { mutableStateOf(false) }
-    var internalCanLock by remember { mutableStateOf(false) }
-    var lastDragPosition by remember { mutableStateOf(Offset.Zero) }
 
     fun updateJoystickState(position: Offset) {
         val clampedPosition = position.clampToRegion(
@@ -474,16 +434,6 @@ fun JoystickStyleWidget(
             center = centerPoint
         )
         joystickPosition = clampedPosition
-
-        val direction = calculateDirection(
-            joystickPosition = clampedPosition,
-            backgroundCenter = centerPoint,
-            deadZoneRadius = deadZoneRadius
-        )
-
-        internalCanLock =
-            direction == JoystickDirection.North &&
-            lastDragPosition.y < -lockThresholdPx
     }
 
     val currentBackgroundColor = remember(theme.backgroundColor, theme.alpha) {
@@ -491,15 +441,6 @@ fun JoystickStyleWidget(
     }
     val currentJoystickColor = remember(theme.joystickColor, theme.alpha) {
         theme.joystickColor.applyAlpha(theme.alpha)
-    }
-    val currentJoystickCanLockColor = remember(theme.joystickCanLockColor, theme.alpha) {
-        theme.joystickCanLockColor.applyAlpha(theme.alpha)
-    }
-    val currentJoystickLockedColor = remember(theme.joystickLockedColor, theme.alpha) {
-        theme.joystickLockedColor.applyAlpha(theme.alpha)
-    }
-    val currentLockMarkColor = remember(theme.lockMarkColor, theme.alpha) {
-        theme.lockMarkColor.applyAlpha(theme.alpha)
     }
     val currentBorderColor = remember(theme.borderColor, theme.alpha) {
         theme.borderColor.applyAlpha(theme.alpha)
@@ -516,27 +457,17 @@ fun JoystickStyleWidget(
                     detectDragGestures(
                         onDragStart = { offset ->
                             if (currentBackgroundRegion.contains(offset.x.toInt(), offset.y.toInt())) {
-                                lastDragPosition = offset
                                 updateJoystickState(offset)
                             }
                         },
                         onDrag = { change, _ ->
                             change.consume()
-                            lastDragPosition = change.position
-                            if (isLocked) isLocked = false
                             updateJoystickState(change.position)
                         },
                         onDragEnd = {
-                            if (internalCanLock) {
-                                isLocked = true
-                                updateJoystickState(lockPosition)
-                            } else {
-                                isLocked = false
-                                updateJoystickState(centerPoint)
-                            }
+                            updateJoystickState(centerPoint)
                         },
                         onDragCancel = {
-                            isLocked = false
                             updateJoystickState(centerPoint)
                         }
                     )
@@ -550,22 +481,10 @@ fun JoystickStyleWidget(
 
             drawJoystick(
                 outline = drawCache.knobOutline,
-                color = when {
-                    isLocked -> currentJoystickLockedColor
-                    internalCanLock -> currentJoystickCanLockColor
-                    else -> currentJoystickColor
-                },
+                color = currentJoystickColor,
                 center = joystickPosition,
                 size = drawCache.knobSize
             )
-
-            if (isLocked) {
-                drawCircle(
-                    color = currentLockMarkColor,
-                    center = lockPosition,
-                    radius = 4f
-                )
-            }
         }
     }
 }

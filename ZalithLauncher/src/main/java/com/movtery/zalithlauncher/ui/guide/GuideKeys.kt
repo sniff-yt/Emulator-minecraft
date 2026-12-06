@@ -75,8 +75,6 @@ sealed interface GuideKeys : GuideKey {
         sealed interface Step : GuideKey {
             /** 摇杆8个方向 */
             data object Direction : Step
-            /** 摇杆锁定事件 */
-            data object Lock : Step
             /** 摇杆按键事件绑定 */
             data object Events : Step
         }

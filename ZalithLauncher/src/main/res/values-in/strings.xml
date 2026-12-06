@@ -980,10 +980,7 @@
     <string name="settings_launcher_background_video_volume_summary">Jika latarnya berupa video, kamu bisa mengatur volumenya lewat opsi ini.</string>
     <string name="control_editor_edit_text_size">Ukuran teks</string>
     <string name="control_editor_special_joystick_style_joystick_color">Warna Joystick</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Warna Joystick (Bisa dikunci)</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Warna Joystick (Terkunci)</string>
     <string name="control_editor_special_joystick_style_joystick_size">Ukuran Joystick</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">Warna Indikator Kunci Gerak Maju</string>
     <string name="account_change_cape_cache_all">Menyimpan semua cape ke cache</string>
     <string name="versions_manage_pin">Sematkan</string>
     <string name="control_editor_special_joystick_style_delete_title">Hapus Gaya Joystick</string>
@@ -1187,12 +1184,9 @@
     <string name="control_editor_edit_category_joystick_style">Gaya Joystick</string>
     <string name="control_editor_edit_size_joystick">Ukuran Joystick</string>
     <string name="control_editor_edit_joystick_dead_zone">Dead Zone</string>
-    <string name="control_editor_edit_joystick_lock_threshold">Batas Penguncian</string>
-    <string name="control_editor_edit_joystick_can_lock">Kunci ke Depan</string>
     <string name="control_editor_edit_joystick_trigger_mode">Mode Trigger</string>
     <string name="control_editor_edit_joystick_trigger_mode_drag">Trigger Seret</string>
     <string name="control_editor_edit_joystick_trigger_mode_touch">Trigger Sentuh</string>
-    <string name="control_editor_edit_joystick_lock_events">Event Penguncian</string>
     <string name="control_editor_edit_joystick_select_area">Pilih area untuk mengatur event</string>
     <string name="control_editor_edit_joystick_style_list">Daftar Gaya Joystick</string>
     <string name="control_editor_edit_joystick_style_list_empty">Tidak ada gaya joystick pada layout kontrol saat ini</string>
@@ -1434,10 +1428,6 @@
     <string name="guide_joystick_events_welcome_text">Semua arah joystick dapat diatur event pemicunya secara terpisah</string>
     <string name="guide_joystick_events_direction_title">Joystick memiliki 8 arah yang dapat dipicu</string>
     <string name="guide_joystick_events_direction_text">Saat joystick digerakkan ke area terkait, event yang terikat pada arah tersebut akan dipicu</string>
-    <string name="guide_joystick_events_lock_text1">Ada area deteksi tepat di atas joystick: saat menggerakkan joystick, geser jari ke area tertentu untuk memicu “Kunci ke Depan”</string>
-    <string name="guide_joystick_events_lock_text2">“Kunci ke Depan” dapat dinyalakan/dimatikan di “Konfigurasi Joystick”, sekaligus mengatur jarak area pemicu ini</string>
-    <string name="guide_joystick_events_lock_text3">Begitu jari memasuki area yang dapat dikunci, joystick akan memicu “Event Penguncian”; tidak berfungsi saat “Kunci ke Depan” dimatikan</string>
-    <string name="guide_joystick_events_lock_text4">Ketuk tombol untuk mengedit event pemicunya</string>
     <string name="guide_joystick_events_events_text1">Event yang dapat dipicu sama dengan tombol biasa, kebebasannya sangat tinggi</string>
     <string name="guide_joystick_events_events_text2">Jika hanya ingin mengontrol game, cukup edit pengikatan tombol sebenarnya di bagian “Input”</string>
     <string name="festivals_halloween">Selamat Halloween!</string>

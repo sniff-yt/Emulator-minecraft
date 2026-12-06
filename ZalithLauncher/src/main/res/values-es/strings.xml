@@ -955,9 +955,6 @@
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">Esquina inferior derecha</string>
     <string name="control_editor_special_joystick_style_delete_title">Eliminar estilo de joystick</string>
     <string name="control_editor_special_joystick_style_joystick_color">Color del joystick</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Color del joystick (Bloqueable)</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Color del joystick (Bloqueado)</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">Color del indicador de bloqueo hacia adelante</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">Radio de esquina del fondo</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">Radio de esquina del joystick</string>
     <string name="control_editor_special_joystick_style_joystick_size">Tamaño del joystick</string>
@@ -1049,10 +1046,6 @@
     <string name="guide_joystick_events_welcome_text">Cada dirección del joystick puede tener sus propios eventos de activación</string>
     <string name="guide_joystick_events_direction_title">El joystick tiene 8 direcciones que pueden activarse</string>
     <string name="guide_joystick_events_direction_text">Al mover el joystick hacia el área correspondiente, se activarán los eventos vinculados a esa dirección</string>
-    <string name="guide_joystick_events_lock_text1">Justo encima del joystick hay un área de detección: al mover el joystick, desliza el dedo hacia esa área para activar el “Bloqueo frontal”</string>
-    <string name="guide_joystick_events_lock_text2">El “Bloqueo frontal” se puede activar o desactivar en la “Configuración del joystick”, donde también se ajusta la distancia de esta área de activación</string>
-    <string name="guide_joystick_events_lock_text3">En cuanto el dedo entre en el área bloqueable, el joystick activará los “Eventos de bloqueo”; no tendrá efecto si el “Bloqueo frontal” está desactivado</string>
-    <string name="guide_joystick_events_lock_text4">Toca el botón para editar sus eventos de activación</string>
     <string name="guide_joystick_events_events_text1">Los eventos activables son los mismos que los de los botones normales, así que hay mucha libertad</string>
     <string name="guide_joystick_events_events_text2">Si solo quieres controlar el juego, edita las asignaciones de teclas reales en la sección “Tecla”</string>
     <string name="generic_retry">Reintentar</string>

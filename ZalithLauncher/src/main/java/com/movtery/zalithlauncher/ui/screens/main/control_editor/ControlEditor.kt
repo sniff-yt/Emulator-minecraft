@@ -49,7 +49,6 @@ import com.movtery.layer_controller.ControlEditorLayer
 import com.movtery.layer_controller.data.ButtonSize
 import com.movtery.layer_controller.data.CenterPosition
 import com.movtery.layer_controller.data.DefaultDirectionEvents
-import com.movtery.layer_controller.data.DefaultLockEvents
 import com.movtery.layer_controller.data.JoystickData
 import com.movtery.layer_controller.data.NormalData
 import com.movtery.layer_controller.data.TextData
@@ -228,7 +227,6 @@ fun BoxWithConstraintsScope.ControlEditor(
                                 sizeType = ButtonSize.Type.Percentage,
                                 visibilityType = VisibilityType.ALWAYS,
                                 directionEvents = DefaultDirectionEvents,
-                                lockEvents = DefaultLockEvents,
                             )
                         }
                     )

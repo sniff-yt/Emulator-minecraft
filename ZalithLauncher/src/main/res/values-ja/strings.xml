@@ -986,9 +986,6 @@
     <string name="cape_name_zombie_horse">Zombie Horseマント</string>
     <string name="control_editor_special_joystick_style_delete_title">ジョイスティックのスタイルを削除</string>
     <string name="control_editor_special_joystick_style_joystick_color">ジョイスティックの色</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">ジョイスティックの色（ロック可能）</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">ジョイスティックの色（ロック済み）</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">前進ロックインジケーターの色</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">背景の角の半径</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">ジョイスティックの角の半径</string>
     <string name="control_editor_special_joystick_style_joystick_size">ジョイスティックの大きさ</string>
@@ -1191,10 +1188,6 @@
     <string name="guide_joystick_events_welcome_text">ジョイスティックのすべての方向に、個別にトリガーイベントを設定できます</string>
     <string name="guide_joystick_events_direction_title">ジョイスティックにはトリガー可能な 8 つの方向があります</string>
     <string name="guide_joystick_events_direction_text">ジョイスティックを対応する領域へ倒すと、その方向にバインドされたイベントがトリガーされます</string>
-    <string name="guide_joystick_events_lock_text1">ジョイスティックの真上には判定領域があります。ジョイスティックを倒しながら指をその領域まで滑らせると「前進ロック」がトリガーされます</string>
-    <string name="guide_joystick_events_lock_text2">「ジョイスティック設定」では「前進ロック」のオン/オフや、このトリガー領域までの距離を調整できます</string>
-    <string name="guide_joystick_events_lock_text3">指がロック可能な領域に入ると、ジョイスティックは「ロックイベント」をトリガーします。「前進ロック」がオフの場合は効果がありません</string>
-    <string name="guide_joystick_events_lock_text4">ボタンをタップしてトリガーイベントを編集してください</string>
     <string name="guide_joystick_events_events_text1">トリガーできるイベントは通常のボタンと同じで、自由度がとても高いです</string>
     <string name="guide_joystick_events_events_text2">ゲームの操作だけに使いたい場合は、「キー」セクションで実際のキーバインドを編集してください</string>
 </resources>

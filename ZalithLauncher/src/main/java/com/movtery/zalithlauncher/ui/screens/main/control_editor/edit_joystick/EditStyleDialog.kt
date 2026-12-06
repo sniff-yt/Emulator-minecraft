@@ -300,42 +300,6 @@ private fun StyleConfigEditor(
             )
         }
 
-        //摇杆颜色（可锁定时）
-        item(key = "joystick_color_can_lock") {
-            InfoLayoutColorItem(
-                modifier = itemModifier.animateItem(),
-                title = stringResource(R.string.control_editor_special_joystick_style_joystick_can_lock_color),
-                color = config.joystickCanLockColor,
-                onColorChanged = {
-                    config.joystickCanLockColor = it
-                }
-            )
-        }
-
-        //摇杆颜色（锁定时）
-        item(key = "joystick_color_locked") {
-            InfoLayoutColorItem(
-                modifier = itemModifier.animateItem(),
-                title = stringResource(R.string.control_editor_special_joystick_style_joystick_locked_color),
-                color = config.joystickLockedColor,
-                onColorChanged = {
-                    config.joystickLockedColor = it
-                }
-            )
-        }
-
-        //前进锁定标记颜色
-        item(key = "lock_mark_color") {
-            InfoLayoutColorItem(
-                modifier = itemModifier.animateItem(),
-                title = stringResource(R.string.control_editor_special_joystick_style_lock_mark_color),
-                color = config.lockMarkColor,
-                onColorChanged = {
-                    config.lockMarkColor = it
-                }
-            )
-        }
-
         //边框颜色
         item(key = "border_color") {
             InfoLayoutColorItem(

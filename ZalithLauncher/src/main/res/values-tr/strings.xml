@@ -985,9 +985,6 @@
     <string name="control_editor_edit_text_size_custom">Özel Boyut</string>
     <string name="control_editor_special_joystick_style_delete_title">Stili Sil</string>
     <string name="control_editor_special_joystick_style_joystick_color">Joystick Rengi</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Kilitleme Rengi</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Kilitli Renk</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">Kilit İşareti Rengi</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">Arka Plan Köşe Yuvarlığı</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">Joystick Köşe Yuvarlığı</string>
     <string name="control_editor_special_joystick_style_joystick_size">Joystick Boyutu</string>
@@ -1233,10 +1230,6 @@
     <string name="guide_joystick_events_welcome_text">Joystick\'in tüm yönlerine ayrı ayrı tetikleme etkinlikleri atanabilir</string>
     <string name="guide_joystick_events_direction_title">Joystick\'in tetiklenebilen 8 yönü vardır</string>
     <string name="guide_joystick_events_direction_text">Joystick ilgili alana itildiğinde, o yöne bağlı etkinlikler tetiklenir</string>
-    <string name="guide_joystick_events_lock_text1">Joystick\'in tam üzerinde bir algılama alanı bulunur: joystick\'i iterken parmağınızı belirli alana kaydırırsanız “İleri Kilidi” tetiklenir</string>
-    <string name="guide_joystick_events_lock_text2">“İleri Kilidi”, “Joystick Yapılandırması”ndan açılıp kapatılabilir; bu tetikleme alanının mesafesi de oradan ayarlanır</string>
-    <string name="guide_joystick_events_lock_text3">Parmak kilitlenebilir alana girdiğinde joystick “Kilit Etkinlikleri”ni tetikler; “İleri Kilidi” kapalıyken bunun bir etkisi olmaz</string>
-    <string name="guide_joystick_events_lock_text4">Tetikleme etkinliklerini düzenlemek için düğmeye dokunun</string>
     <string name="guide_joystick_events_events_text1">Tetiklenebilen etkinlikler normal düğmelerle aynıdır, özgürlük çok yüksektir</string>
     <string name="guide_joystick_events_events_text2">Sadece oyunu kontrol etmek istiyorsanız “Tuş” bölümündeki gerçek tuş atamalarını düzenlemeniz yeterlidir</string>
 </resources>

@@ -79,11 +79,8 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
     var visibilityType by mutableStateOf(data.visibilityType)
     var joystickStyleId by mutableStateOf(data.joystickStyleId)
     var deadZoneRatio by mutableFloatStateOf(data.deadZoneRatio)
-    var lockThreshold by mutableFloatStateOf(data.lockThreshold)
-    var canLock by mutableStateOf(data.canLock)
     var triggerMode by mutableStateOf(data.triggerMode)
     var directionEvents by mutableStateOf(data.directionEvents)
-    var lockEvents by mutableStateOf(data.lockEvents)
 
     /**
      * 运行时的方向状态
@@ -95,18 +92,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
      * 摇杆头在背景层内的偏移位置（相对于背景层中心）
      */
     var knobOffset by mutableStateOf(Offset.Zero)
-
-    /**
-     * 是否处于前进锁定状态
-     */
-    var isLocked by mutableStateOf(false)
-        private set
-
-    /**
-     * 是否可以进行前进锁定
-     */
-    var canLockState by mutableStateOf(false)
-        private set
 
     /**
      * 当前占用的指针ID
@@ -155,12 +140,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
             eventHandler?.onKeyPressed(events, false)
             currentDirection = JoystickDirection.None
         }
-        // 释放锁定事件
-        if (canLockState || isLocked) {
-            eventHandler?.onKeyPressed(lockEvents, false)
-            isLocked = false
-        }
-        canLockState = false
         knobOffset = Offset.Zero
         lastDragPosition = Offset.Zero
     }
@@ -190,20 +169,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
         eventHandler: EventHandler,
         allLayers: List<ObservableControlLayer>
     ) {}
-
-    /**
-     * 为锁定状态添加触发事件
-     */
-    fun addLockEvent(event: ClickEvent) {
-        lockEvents += event
-    }
-
-    /**
-     * 为锁定状态移除触发事件
-     */
-    fun removeLockEvent(filterNot: (ClickEvent) -> Boolean) {
-        lockEvents = lockEvents.filterNot(filterNot)
-    }
 
     /**
      * 为指定方向添加触发事件
@@ -258,13 +223,12 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
     }
 
     /**
-     * 更新摇杆状态（方向 + 锁定判断）
+     * 更新摇杆状态（方向）
      */
     private fun updateJoystickState(
         position: Offset,
         centerPoint: Offset,
         deadZoneRadius: Float,
-        lockThresholdPx: Float,
         eventHandler: EventHandler
     ) {
         val clampedPosition = position.clampToRegion(
@@ -280,19 +244,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
             deadZoneRadius = deadZoneRadius
         )
         updateDirection(direction, eventHandler)
-
-        val newCanLockState =
-            canLock &&
-                    direction == JoystickDirection.North &&
-                    lastDragPosition.y < -lockThresholdPx
-
-        if (newCanLockState && !canLockState) {
-            eventHandler.onKeyPressed(lockEvents, true)
-        } else if (!newCanLockState && canLockState) {
-            eventHandler.onKeyPressed(lockEvents, false)
-        }
-
-        canLockState = newCanLockState
     }
 
     /**
@@ -327,10 +278,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
                                     activePointer = pointerId
                                     onOccupiedPointer(pointerId)
                                     lastDragPosition = pos
-                                    // 如果当前锁定中，解锁
-                                    if (isLocked) {
-                                        isLocked = false
-                                    }
 
                                     if (triggerMode == JoystickTriggerMode.TOUCH) {
                                         // 触碰触发时立即更新摇杆状态
@@ -346,7 +293,6 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
                                             position = pos,
                                             centerPoint = centerPoint,
                                             deadZoneRadius = bgRadius * deadZoneRatio,
-                                            lockThresholdPx = bgRadius * lockThreshold,
                                             eventHandler = eventHandler
                                         )
                                     }
@@ -367,17 +313,13 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
                             )
                             val bgRadius = minOf(internalRenderSize.width, internalRenderSize.height) / 2f
                             val deadZoneRadius = bgRadius * deadZoneRatio
-                            val lockThresholdPx = bgRadius * lockThreshold
 
                             lastDragPosition = localPos
-
-                            if (isLocked) isLocked = false
 
                             updateJoystickState(
                                 position = localPos,
                                 centerPoint = centerPoint,
                                 deadZoneRadius = deadZoneRadius,
-                                lockThresholdPx = lockThresholdPx,
                                 eventHandler = eventHandler
                             )
 
@@ -397,30 +339,14 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
                             )
                             val bgRadius = minOf(internalRenderSize.width, internalRenderSize.height) / 2f
                             val deadZoneRadius = bgRadius * deadZoneRatio
-                            val lockThresholdPx = bgRadius * lockThreshold
 
-                            if (canLockState) {
-                                isLocked = true
-                                canLockState = false
-                                val lockPosition = Offset(centerPoint.x, 0f)
-                                updateJoystickState(
-                                    position = lockPosition,
-                                    centerPoint = centerPoint,
-                                    deadZoneRadius = deadZoneRadius,
-                                    lockThresholdPx = lockThresholdPx,
-                                    eventHandler = eventHandler
-                                )
-                            } else {
-                                canLockState = false
-                                isLocked = false
-                                updateJoystickState(
-                                    position = centerPoint,
-                                    centerPoint = centerPoint,
-                                    deadZoneRadius = deadZoneRadius,
-                                    lockThresholdPx = lockThresholdPx,
-                                    eventHandler = eventHandler
-                                )
-                            }
+                            // 松手后摇杆始终回中并释放所有方向按键（已移除前进锁）
+                            updateJoystickState(
+                                position = centerPoint,
+                                centerPoint = centerPoint,
+                                deadZoneRadius = deadZoneRadius,
+                                eventHandler = eventHandler
+                            )
 
                             activePointer = null
                             onReleasePointer(pointerId)
@@ -440,11 +366,8 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
             visibilityType = visibilityType,
             joystickStyleId = joystickStyleId,
             deadZoneRatio = deadZoneRatio,
-            lockThreshold = lockThreshold,
-            canLock = canLock,
             triggerMode = triggerMode,
-            directionEvents = directionEvents,
-            lockEvents = lockEvents
+            directionEvents = directionEvents
         )
     }
 

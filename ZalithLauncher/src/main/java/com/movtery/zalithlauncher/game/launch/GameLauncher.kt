@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.IntSize
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ZLApplication
+import com.movtery.zalithlauncher.bridge.LoggerBridge
 import com.movtery.zalithlauncher.bridge.LoggerBridge.appendInfo
 import com.movtery.zalithlauncher.bridge.LoggerBridge.appendTitle
 import com.movtery.zalithlauncher.bridge.ZLBridge
@@ -363,7 +364,7 @@ class GameLauncher(
             // 全局或版本设置中的环境不存在、已损坏时，回退到内置 Internal-8，并沿用下面的自动选择逻辑
             runtime = Jre.JRE_8.jreName
         } else if (versionRuntime.isNotEmpty()) {
-            return runtime
+            return ensureMinimumJava(runtime)
         }
 
         val pickedRuntime = RuntimesManager.forceReload(runtime)
@@ -385,7 +386,27 @@ class GameLauncher(
                 }
             }
         }
-        return runtime
+        return ensureMinimumJava(runtime)
+    }
+
+    /**
+     * [Dark mod] 版本清单声明了强制的最低 Java 主版本（如 Minecraft 26.x 需要 Java 25）。
+     * 即使用户在版本/全局设置里固定了更低版本的运行环境、或关闭了自动选择，
+     * 低于要求的 JVM 也一定无法加载游戏类（UnsupportedClassVersionError），
+     * 此时改用满足要求的最接近的已安装运行环境。只在要求 >= 17 时生效，旧版本行为不变。
+     */
+    private fun ensureMinimumJava(runtime: String): String {
+        val required = gameManifest.javaVersion?.majorVersion ?: return runtime
+        if (required < 17) return runtime
+        val current = runCatching { RuntimesManager.forceReload(runtime).javaVersion }.getOrDefault(0)
+        if (current == 0 || current >= required) return runtime
+        val replacement = RuntimesManager.getNearestJreName(required) ?: return runtime
+        val replacementVersion = runCatching { RuntimesManager.forceReload(replacement).javaVersion }.getOrDefault(0)
+        if (replacementVersion < required) return runtime
+        val msg = "Runtime $runtime (Java $current) is older than the Java $required required by this version; using $replacement instead."
+        Logger.warning(TAG, msg)
+        LoggerBridge.append(msg)
+        return replacement
     }
 
     /**

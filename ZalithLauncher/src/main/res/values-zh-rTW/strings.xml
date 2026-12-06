@@ -1308,12 +1308,9 @@
     <string name="control_editor_edit_category_joystick_style">搖桿樣式</string>
     <string name="control_editor_edit_size_joystick">搖桿大小</string>
     <string name="control_editor_edit_joystick_dead_zone">死區範圍</string>
-    <string name="control_editor_edit_joystick_lock_threshold">鎖定閾值</string>
-    <string name="control_editor_edit_joystick_can_lock">前進鎖定</string>
     <string name="control_editor_edit_joystick_trigger_mode">操控方式</string>
     <string name="control_editor_edit_joystick_trigger_mode_drag">拖動觸發</string>
     <string name="control_editor_edit_joystick_trigger_mode_touch">觸碰觸發</string>
-    <string name="control_editor_edit_joystick_lock_events">鎖定事件</string>
     <string name="control_editor_edit_joystick_select_area">選擇區域編輯事件</string>
     <string name="control_editor_edit_layer_default">新控制項圖層</string>
     <string name="control_editor_edit_button_default">按鍵</string>
@@ -1390,9 +1387,6 @@
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">右下角</string>
     <string name="control_editor_special_joystick_style_delete_title">刪除搖桿樣式</string>
     <string name="control_editor_special_joystick_style_joystick_color">搖桿顏色</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">搖桿顏色（可鎖定時）</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">搖桿顏色（鎖定時）</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">前進鎖定標記顏色</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">背景層圓角</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">搖桿圓角</string>
     <string name="control_editor_special_joystick_style_joystick_size">搖桿大小</string>
@@ -1609,10 +1603,6 @@
     <string name="guide_joystick_events_welcome_text">搖桿的所有方向都可以個別設定觸發事件</string>
     <string name="guide_joystick_events_direction_title">搖桿擁有 8 個可觸發的方向</string>
     <string name="guide_joystick_events_direction_text">撥動搖桿到對應區域時，該方向綁定的事件會被觸發</string>
-    <string name="guide_joystick_events_lock_text1">搖桿正上方擁有判定區域，撥動搖桿時手指滑動到特定區域即可觸發「前進鎖定」</string>
-    <string name="guide_joystick_events_lock_text2">可以在「搖桿配置」中開關「前進鎖定」，與控制該觸發區域的距離</string>
-    <string name="guide_joystick_events_lock_text3">只要手指進入可鎖定的區域，搖桿就會觸發「鎖定事件」；關閉「前進鎖定」時則無效果</string>
-    <string name="guide_joystick_events_lock_text4">請點擊按鈕編輯觸發事件</string>
     <string name="guide_joystick_events_events_text1">可觸發的事件與普通按鈕一致，自由度很高</string>
     <string name="guide_joystick_events_events_text2">若只想用於控制遊戲，編輯「按鍵」分區的實際鍵值綁定即可</string>
     <string name="control_editor_menu_new_widget_joystick">新增搖桿</string>

@@ -18,14 +18,12 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -37,14 +35,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.movtery.guide.GuideSide
 import com.movtery.guide.guideNode
 import com.movtery.layer_controller.data.JoystickDirection
 import com.movtery.layer_controller.event.ClickEvent
 import com.movtery.layer_controller.observable.ObservableClickEventsProvider
 import com.movtery.layer_controller.observable.ObservableJoystickData
 import com.movtery.layer_controller.observable.joystickDirectionEventsProvider
-import com.movtery.layer_controller.observable.joystickLockEventsProvider
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.MarqueeText
@@ -62,8 +58,7 @@ private enum class JoystickArea {
     East,
     SouthEast, South, SouthWest,
     West,
-    NorthWest,
-    Lock
+    NorthWest
 }
 
 private fun JoystickArea.toDirection(): JoystickDirection? = when (this) {
@@ -75,7 +70,6 @@ private fun JoystickArea.toDirection(): JoystickDirection? = when (this) {
     JoystickArea.SouthWest -> JoystickDirection.SouthWest
     JoystickArea.West -> JoystickDirection.West
     JoystickArea.NorthWest -> JoystickDirection.NorthWest
-    JoystickArea.Lock -> null
 }
 
 private sealed interface JoystickEventDialogState {
@@ -110,25 +104,6 @@ fun EditJoystickEvents(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
-                CompositionLocalProvider(
-                    LocalMinimumInteractiveComponentSize provides 0.dp
-                ) {
-                    AreaButton(
-                        modifier = Modifier.guideNode(
-                            key = GuideKeys.JoystickEvents.Step.Lock,
-                            preferSide = GuideSide.Below,
-                            holeShape = RoundedCornerShape(18.dp),
-                            holeBorderWidth = 4.dp,
-                        ),
-                        text = stringResource(R.string.control_editor_edit_joystick_lock_events),
-                        position = CardPosition.Single,
-                        isSelected = selectedArea == JoystickArea.Lock,
-                        onClick = {
-                            selectedArea = if (selectedArea == JoystickArea.Lock) null else JoystickArea.Lock
-                        }
-                    )
-                }
-
                 FakeJoystick(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -198,11 +173,9 @@ fun EditJoystickEvents(
     when (val state = dialogState) {
         is JoystickEventDialogState.LauncherEvent -> {
             val direction = state.area.toDirection()
-            val isLock = state.area == JoystickArea.Lock
             JoystickLauncherEventDialog(
                 data = data,
                 direction = direction,
-                isLock = isLock,
                 switchControlLayers = switchControlLayers,
                 sendText = sendText,
                 onDismiss = { dialogState = JoystickEventDialogState.None }
@@ -210,11 +183,9 @@ fun EditJoystickEvents(
         }
         is JoystickEventDialogState.KeyEvent -> {
             val direction = state.area.toDirection()
-            val isLock = state.area == JoystickArea.Lock
             JoystickKeyEventDialog(
                 data = data,
                 direction = direction,
-                isLock = isLock,
                 onDismiss = { dialogState = JoystickEventDialogState.None }
             )
         }
@@ -377,7 +348,6 @@ private fun AreaButton(
 private fun JoystickLauncherEventDialog(
     data: ObservableJoystickData,
     direction: JoystickDirection?,
-    isLock: Boolean,
     switchControlLayers: (ObservableClickEventsProvider, ClickEvent.Type) -> Unit,
     sendText: (ObservableClickEventsProvider) -> Unit,
     onDismiss: () -> Unit
@@ -431,20 +401,12 @@ private fun JoystickLauncherEventDialog(
                         0 -> JoystickBasicEventPage(
                             switchControlLayers = { type ->
                                 switchControlLayers(
-                                    if (isLock) {
-                                        joystickLockEventsProvider(data)
-                                    } else {
-                                        joystickDirectionEventsProvider(data, direction)
-                                    }, type
+                                    joystickDirectionEventsProvider(data, direction), type
                                 )
                             }
                         )
                         1 -> {
-                            val provider = if (isLock) {
-                                joystickLockEventsProvider(data)
-                            } else {
-                                joystickDirectionEventsProvider(data, direction)
-                            }
+                            val provider = joystickDirectionEventsProvider(data, direction)
                             LauncherEventsEdit(
                                 provider = provider,
                                 onSendText = {
@@ -505,7 +467,6 @@ private fun JoystickBasicEventPage(
 private fun JoystickKeyEventDialog(
     data: ObservableJoystickData,
     direction: JoystickDirection?,
-    isLock: Boolean,
     onDismiss: () -> Unit
 ) {
     AppDialog(onDismissRequest = onDismiss) {
@@ -543,11 +504,7 @@ private fun JoystickKeyEventDialog(
                             .fillMaxWidth()
                             .weight(1f, fill = false)
                             .padding(horizontal = 12.dp),
-                        provider = if (isLock) {
-                            joystickLockEventsProvider(data)
-                        } else {
-                            joystickDirectionEventsProvider(data, direction)
-                        },
+                        provider = joystickDirectionEventsProvider(data, direction),
                     )
                 }
             }

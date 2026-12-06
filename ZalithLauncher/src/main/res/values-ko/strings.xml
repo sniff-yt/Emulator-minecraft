@@ -900,9 +900,6 @@
     <string name="control_editor_special_joystick_style_joystick_size">조이스틱 크기</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">조이스틱 모서리 반지름</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">배경 모서리 반지름</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">전진 잠금 표시 색상</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">조이스틱 색상 (잠김)</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">조이스틱 색상 (잠글 수 있음)</string>
     <string name="control_editor_special_joystick_style_joystick_color">조이스틱 색상</string>
     <string name="control_editor_special_joystick_style_delete_title">조이스틱 스타일 삭제</string>
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">오른쪽 아래 모서리</string>
@@ -1031,10 +1028,6 @@
     <string name="guide_joystick_events_welcome_text">조이스틱의 모든 방향은 트리거 이벤트를 개별적으로 설정할 수 있습니다</string>
     <string name="guide_joystick_events_direction_title">조이스틱에는 트리거할 수 있는 8개의 방향이 있습니다</string>
     <string name="guide_joystick_events_direction_text">조이스틱을 해당 영역으로 밀면 그 방향에 바인딩된 이벤트가 트리거됩니다</string>
-    <string name="guide_joystick_events_lock_text1">조이스틱 바로 위에 판정 영역이 있습니다. 조이스틱을 밀면서 손가락을 특정 영역으로 슬라이드하면 “전방 잠금”이 트리거됩니다</string>
-    <string name="guide_joystick_events_lock_text2">“조이스틱 설정”에서 “전방 잠금”을 켜고 끌 수 있으며, 이 트리거 영역의 거리도 조절할 수 있습니다</string>
-    <string name="guide_joystick_events_lock_text3">손가락이 잠금 가능한 영역에 들어가면 조이스틱이 “잠금 이벤트”를 트리거합니다. “전방 잠금”이 꺼져 있으면 효과가 없습니다</string>
-    <string name="guide_joystick_events_lock_text4">버튼을 탭하여 트리거 이벤트를 편집하세요</string>
     <string name="guide_joystick_events_events_text1">트리거할 수 있는 이벤트는 일반 버튼과 동일하며 자유도가 매우 높습니다</string>
     <string name="guide_joystick_events_events_text2">게임 조작만 하려는 경우라면 “키” 섹션에서 실제 키 바인딩만 편집하면 됩니다</string>
     <string name="generic_retry">재시도</string>

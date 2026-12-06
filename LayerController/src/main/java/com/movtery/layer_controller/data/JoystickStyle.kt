@@ -64,9 +64,6 @@ data class JoystickStyle(
      * @param alpha 整体不透明度
      * @param backgroundColor 背景层的颜色
      * @param joystickColor 摇杆的颜色
-     * @param joystickCanLockColor 摇杆移动到可以锁定的位置时，摇杆的颜色
-     * @param joystickLockedColor 摇杆锁定时的颜色
-     * @param lockMarkColor 锁定标记的颜色
      * @param borderWidthRatio 边框粗细
      * @param borderColor 边框颜色
      * @param backgroundShape 背景层的形状：圆角百分比值 0.0f~50.0f
@@ -81,12 +78,6 @@ data class JoystickStyle(
         @Contextual val backgroundColor: Color,
         @SerialName("joystickColor")
         @Contextual val joystickColor: Color,
-        @SerialName("joystickCanLockColor")
-        @Contextual val joystickCanLockColor: Color,
-        @SerialName("joystickLockedColor")
-        @Contextual val joystickLockedColor: Color,
-        @SerialName("lockMarkColor")
-        @Contextual val lockMarkColor: Color,
         @SerialName("borderWidthRatio")
         val borderWidthRatio: Int = 0,
         @SerialName("borderColor")
@@ -110,9 +101,6 @@ data class JoystickStyle(
             return this.alpha != other.alpha ||
                     this.backgroundColor != other.backgroundColor ||
                     this.joystickColor != other.joystickColor ||
-                    this.joystickCanLockColor != other.joystickCanLockColor ||
-                    this.joystickLockedColor != other.joystickLockedColor ||
-                    this.lockMarkColor != other.lockMarkColor ||
                     this.borderWidthRatio != other.borderWidthRatio ||
                     this.borderColor != other.borderColor ||
                     this.backgroundShape != other.backgroundShape ||
@@ -132,9 +120,6 @@ val DefaultJoystickStyleConfig = JoystickStyle.StyleConfig(
     alpha = 1.0f,
     backgroundColor = Color.Black.copy(0.5f),
     joystickColor = Color.White.copy(alpha = 0.5f),
-    joystickCanLockColor = Color.Yellow.copy(alpha = 0.5f),
-    joystickLockedColor = Color.Green.copy(alpha = 0.5f),
-    lockMarkColor = Color.White,
     borderWidthRatio = 0,
     borderColor = Color.White,
     backgroundShape = 50,

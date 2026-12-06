@@ -989,9 +989,6 @@
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">Canto Inferior Direito</string>
     <string name="control_editor_special_joystick_style_delete_title">Excluir estilo de joystick</string>
     <string name="control_editor_special_joystick_style_joystick_color">Cor do Joystick</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Cor do Joystick (Bloqueável)</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Cor do Joystick (Bloqueada)</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">Cor do indicador de bloqueio frontal</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">Raio do Canto do Fundo</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">Raio do canto do joystick</string>
     <string name="control_editor_special_joystick_style_joystick_size">Tamanho do joystick</string>
@@ -1188,12 +1185,9 @@
     <string name="control_editor_edit_category_joystick_style">Estilo do Joystick</string>
     <string name="control_editor_edit_size_joystick">Tamanho do Joystick</string>
     <string name="control_editor_edit_joystick_dead_zone">Zona Morta</string>
-    <string name="control_editor_edit_joystick_lock_threshold">Limite de bloqueio</string>
-    <string name="control_editor_edit_joystick_can_lock">Trava frontal</string>
     <string name="control_editor_edit_joystick_trigger_mode">Modo de disparo</string>
     <string name="control_editor_edit_joystick_trigger_mode_drag">Gatilho de Arrastar</string>
     <string name="control_editor_edit_joystick_trigger_mode_touch">Gatilho de toque</string>
-    <string name="control_editor_edit_joystick_lock_events">Bloquear Eventos</string>
     <string name="control_editor_edit_joystick_select_area">Selecione uma área para editar eventos</string>
     <string name="control_editor_edit_joystick_style_list">Lista de estilos do joystick</string>
     <string name="control_editor_edit_joystick_style_list_empty">Não há estilos de joystick no layout de controle atual</string>
@@ -1434,10 +1428,6 @@
     <string name="guide_joystick_events_welcome_text">Todas as direções do joystick podem ter eventos de acionamento configurados individualmente</string>
     <string name="guide_joystick_events_direction_title">O joystick tem 8 direções que podem ser acionadas</string>
     <string name="guide_joystick_events_direction_text">Ao mover o joystick para a área correspondente, os eventos vinculados a essa direção serão acionados</string>
-    <string name="guide_joystick_events_lock_text1">Há uma área de detecção bem acima do joystick: ao mover o joystick, deslize o dedo até essa área para acionar a “Trava frontal”</string>
-    <string name="guide_joystick_events_lock_text2">A “Trava frontal” pode ser ativada ou desativada na “Configuração do Joystick”, que também controla a distância dessa área de acionamento</string>
-    <string name="guide_joystick_events_lock_text3">Assim que o dedo entrar na área bloqueável, o joystick acionará o “Bloquear Eventos”; se a “Trava frontal” estiver desativada, não terá efeito</string>
-    <string name="guide_joystick_events_lock_text4">Toque no botão para editar os eventos de acionamento</string>
     <string name="guide_joystick_events_events_text1">Os eventos acionáveis são os mesmos dos botões normais, com muita liberdade</string>
     <string name="guide_joystick_events_events_text2">Se você só quer controlar o jogo, edite os mapeamentos de teclas reais na seção “Tecla”</string>
     <string name="festivals_halloween">Feliz dia das bruxas!</string>

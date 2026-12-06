@@ -1268,12 +1268,9 @@
     <string name="control_editor_edit_category_joystick_style">摇杆样式</string>
     <string name="control_editor_edit_size_joystick">摇杆大小</string>
     <string name="control_editor_edit_joystick_dead_zone">死区范围</string>
-    <string name="control_editor_edit_joystick_lock_threshold">锁定阈值</string>
-    <string name="control_editor_edit_joystick_can_lock">前进锁定</string>
     <string name="control_editor_edit_joystick_trigger_mode">操控方式</string>
     <string name="control_editor_edit_joystick_trigger_mode_drag">拖动触发</string>
     <string name="control_editor_edit_joystick_trigger_mode_touch">触碰触发</string>
-    <string name="control_editor_edit_joystick_lock_events">锁定事件</string>
     <string name="control_editor_edit_joystick_select_area">选择区域编辑事件</string>
     <string name="control_editor_edit_layer_default">新控件层</string>
     <string name="control_editor_edit_button_default">按键</string>
@@ -1350,9 +1347,6 @@
     <string name="control_editor_edit_style_config_widget_radius_right_bottom">右下角</string>
     <string name="control_editor_special_joystick_style_delete_title">删除摇杆样式</string>
     <string name="control_editor_special_joystick_style_joystick_color">摇杆颜色</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">摇杆颜色（可锁定时）</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">摇杆颜色（锁定时）</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">前进锁定标记颜色</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">背景层圆角</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">摇杆圆角</string>
     <string name="control_editor_special_joystick_style_joystick_size">摇杆大小</string>
@@ -1619,10 +1613,6 @@
     <string name="guide_joystick_events_welcome_text">摇杆的所有方向都可以单独设置触发事件</string>
     <string name="guide_joystick_events_direction_title">摇杆拥有 8 个可触发的方向</string>
     <string name="guide_joystick_events_direction_text">拨动摇杆到对应区域时，该方向绑定的事件会被触发</string>
-    <string name="guide_joystick_events_lock_text1">摇杆正上方拥有判定区域，拨动摇杆时手指滑动到特定区域即可触发“前进锁定”</string>
-    <string name="guide_joystick_events_lock_text2">可以在“摇杆配置”中开关“前进锁定”，与控制该触发区域的距离</string>
-    <string name="guide_joystick_events_lock_text3">只要手指进入可锁定的区域，摇杆就会触发“锁定事件”；关闭“前进锁定”时则无效果</string>
-    <string name="guide_joystick_events_lock_text4">请点击按钮编辑触发事件</string>
     <string name="guide_joystick_events_events_text1">可触发的事件与普通按钮一致，自由度很高</string>
     <string name="guide_joystick_events_events_text2">若只想用于控制游戏，编辑“按键”分区的实际键值绑定即可</string>
     <string name="note_weaver_help_text1">Note Weaver 是一个 NBS 音乐播放器，可以识别 .nbs 工程文件，再复用启动器内安装的游戏资源获取音源，将其作为歌曲进行播放。</string>

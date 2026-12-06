@@ -39,6 +39,9 @@ import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.renderer.detectFpeEmulatorMods
 import com.movtery.zalithlauncher.game.renderer.isSfpewConfiguredFor
 import com.movtery.zalithlauncher.game.renderer.loadRenderer
+import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
+import com.movtery.zalithlauncher.game.plugin.Plugin
+import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.game.support.lwjgl3ify.patchLwjgl3ifyIfNeeded
 import com.movtery.zalithlauncher.game.version.download.BaseMinecraftDownloader
 import com.movtery.zalithlauncher.game.version.download.DownloadMode
@@ -350,13 +353,38 @@ class GameLaunchFlow(scope: CoroutineScope) {
         ensureVulkanSupported: suspend (Version) -> Boolean,
         onRendererUnsupported: suspend (RendererInterface, Version) -> Boolean
     ) {
-        val renderer = Renderers.setCurrentRenderer(version.getRenderer())
+        var renderer = Renderers.setCurrentRenderer(version.getRenderer())
         val mcVer = version.getVersionInfo()?.minecraftVersion ?: version.getVersionName()
 
         // 设备完全支持 Vulkan 时，游戏走 Vulkan 后端渲染，跳过渲染器的版本支持检查
         if (version.hasVulkanBackend() && ensureVulkanSupported(version)) return
 
-        val loaded = loadRenderer(renderer, version)
+        var loaded = loadRenderer(renderer, version)
+
+        // [Dark mod] Minecraft 26.3-snapshot-4+ 在启动时校验 OpenGL 实现（glGetError 行为），
+        // GL4ES / Krypton Wrapper / Zink / Freedreno / VirGL 等内置渲染器的最高支持版本都是 26.3-snapshot-3，
+        // 选中它们启动 26.3（含 Fabric）会直接报 "No supported graphics backend was found"（上游 #2345 #2347）。
+        // 此时若 Vulkan 后端不可用，自动改用支持 26.3 的 MobileGlues，而不是启动一个必然失败的渲染器。
+        if (
+            mcVer.isBiggerVer(MC_GL_CHECK_LAST_OK) &&
+            loaded.getMaxMCVersion()?.let { mcVer.isBiggerVer(it) } == true &&
+            renderer.getUniqueIdentifier() != MobileGluesRenderer.getUniqueIdentifier()
+        ) {
+            val fallback = Renderers.getRenderers()
+                .find { it.getUniqueIdentifier() == MobileGluesRenderer.getUniqueIdentifier() }
+            if (fallback != null) {
+                val fallbackLoaded = loadRenderer(fallback, version)
+                if (fallbackLoaded.getMaxMCVersion()?.let { mcVer.isBiggerVer(it) } != true) {
+                    val msg = "Renderer ${renderer.getRendererName()} cannot run Minecraft $mcVer; " +
+                            "switching to ${fallback.getRendererName()} for this launch."
+                    Logger.warning("GameLaunchFlow", msg)
+                    renderer = Renderers.setCurrentRenderer(fallback.getUniqueIdentifier())
+                    version.setRendererInfo(renderer.getRendererName(), renderer is Plugin)
+                    loaded = fallbackLoaded
+                }
+            }
+        }
+
         // FPE 支持可来自 SFPEW 兼容层，也可来自检测到的 FPE 模拟模组
         val fpeProvided = version.fpeEmulatorModDetected ||
                 (loaded.sfpewLayerEnabled ?: isSfpewConfiguredFor(renderer, version))
@@ -368,3 +396,6 @@ class GameLaunchFlow(scope: CoroutineScope) {
         }
     }
 }
+
+/** [Dark mod] 最后一个不做 OpenGL 实现校验的版本（与内置渲染器的 getMaxMCVersion 一致） */
+private const val MC_GL_CHECK_LAST_OK = "26.3-snapshot-3"

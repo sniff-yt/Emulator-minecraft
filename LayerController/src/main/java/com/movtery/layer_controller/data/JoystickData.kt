@@ -20,7 +20,6 @@ package com.movtery.layer_controller.data
 
 import com.movtery.inputmap.keycodes.ControlEventKeycode.GLFW_KEY_A
 import com.movtery.inputmap.keycodes.ControlEventKeycode.GLFW_KEY_D
-import com.movtery.inputmap.keycodes.ControlEventKeycode.GLFW_KEY_LEFT_CONTROL
 import com.movtery.inputmap.keycodes.ControlEventKeycode.GLFW_KEY_S
 import com.movtery.inputmap.keycodes.ControlEventKeycode.GLFW_KEY_W
 import com.movtery.layer_controller.event.ClickEvent
@@ -51,11 +50,6 @@ val JOYSTICK_KNOB_SIZE_RANGE: ClosedFloatingPointRange<Float> = 0.1f..1.0f
 val JOYSTICK_DEAD_ZONE_RANGE: ClosedFloatingPointRange<Float> = 0.0f..0.9f
 
 /**
- * 锁定阈值取值范围
- */
-val JOYSTICK_LOCK_THRESHOLD_RANGE: ClosedFloatingPointRange<Float> = 0.0f..1.0f
-
-/**
  * 摇杆控件数据模型
  * 摇杆始终为正方形，宽高使用同一个数值
  * @param uuid 控件唯一标识
@@ -66,11 +60,11 @@ val JOYSTICK_LOCK_THRESHOLD_RANGE: ClosedFloatingPointRange<Float> = 0.0f..1.0f
  * @param visibilityType 控件可见类型
  * @param joystickStyleId 引用摇杆样式ID
  * @param deadZoneRatio 死区比例
- * @param lockThreshold 前进锁阈值（相对于背景层大小的百分比）
- * @param canLock 是否支持前进锁
  * @param triggerMode 操控方式（拖动触发 / 触碰触发）
  * @param directionEvents 方向绑定事件
- * @param lockEvents 锁定时触发的事件列表
+ *
+ * 旧版布局中的 lockThreshold / canLock / lockEvents 字段（前进锁）已移除，
+ * 反序列化时依靠 ignoreUnknownKeys 忽略
  */
 @Serializable
 data class JoystickData(
@@ -90,21 +84,14 @@ data class JoystickData(
     val joystickStyleId: String? = null,
     @SerialName("deadZoneRatio")
     val deadZoneRatio: Float = 0.5f,
-    @SerialName("lockThreshold")
-    val lockThreshold: Float = 0.3f,
-    @SerialName("canLock")
-    val canLock: Boolean = true,
     @SerialName("triggerMode")
     val triggerMode: JoystickTriggerMode = JoystickTriggerMode.DRAG,
     @SerialName("directionEvents")
     val directionEvents: Map<JoystickDirection, List<ClickEvent>> = DefaultDirectionEvents,
-    @SerialName("lockEvents")
-    val lockEvents: List<ClickEvent> = DefaultLockEvents,
 ): Widget, Modifiable<JoystickData> {
     init {
         require(sizeType != ButtonSize.Type.WrapContent) { "JoystickData does not support WrapContent size type" }
         checkInRange("deadZoneRatio", deadZoneRatio, JOYSTICK_DEAD_ZONE_RANGE)
-        checkInRange("lockThreshold", lockThreshold, JOYSTICK_LOCK_THRESHOLD_RANGE)
     }
 
     /**
@@ -153,11 +140,8 @@ data class JoystickData(
                 this.visibilityType != other.visibilityType ||
                 this.joystickStyleId != other.joystickStyleId ||
                 this.deadZoneRatio != other.deadZoneRatio ||
-                this.lockThreshold != other.lockThreshold ||
-                this.canLock != other.canLock ||
                 this.triggerMode != other.triggerMode ||
-                this.directionEvents != other.directionEvents ||
-                this.lockEvents != other.lockEvents
+                this.directionEvents != other.directionEvents
     }
 }
 
@@ -182,13 +166,6 @@ val DefaultDirectionEvents = buildMap {
     put(JoystickDirection.West, listOf(left))
 }
 
-/**
- * 默认的摇杆锁定事件绑定
- */
-val DefaultLockEvents = buildList {
-    add(ClickEvent(ClickEvent.Type.Key, GLFW_KEY_LEFT_CONTROL))
-}
-
 fun JoystickData.cloneNew(): JoystickData = JoystickData(
     uuid = getAButtonUUID(),
     position = CenterPosition,
@@ -198,9 +175,6 @@ fun JoystickData.cloneNew(): JoystickData = JoystickData(
     visibilityType = visibilityType,
     joystickStyleId = joystickStyleId,
     deadZoneRatio = deadZoneRatio,
-    lockThreshold = lockThreshold,
-    canLock = canLock,
     triggerMode = triggerMode,
-    directionEvents = directionEvents,
-    lockEvents = lockEvents
+    directionEvents = directionEvents
 )

@@ -23,8 +23,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LocalTextStyle
@@ -225,19 +223,6 @@ private fun rememberJoystickEventsGuides() = rememberGuide {
         GuideCard {
             Text(stringResource(R.string.guide_joystick_events_direction_title))
             Text(stringResource(R.string.guide_joystick_events_direction_text))
-        }
-    }
-    entry(
-        key = GuideKeys.JoystickEvents.Step.Lock,
-        nodeClick = NodeClickMode.PassThrough,
-        advanceOnScrimClick = false
-    ) {
-        GuideCard {
-            Text(stringResource(R.string.guide_joystick_events_lock_text1))
-            Text(stringResource(R.string.guide_joystick_events_lock_text2))
-            Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.guide_joystick_events_lock_text3))
-            Text(stringResource(R.string.guide_joystick_events_lock_text4))
         }
     }
     entry(GuideKeys.JoystickEvents.Step.Events) {

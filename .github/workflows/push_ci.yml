@@ -1,19 +1,52 @@
 name: Build CI
 
+# [Dark mod] Builds a Release APK (arm64 + universal) on every push to main and publishes it
+# as a GitHub release so it can be downloaded straight to a phone.
+# Without the official signing secrets the build is signed with the repo's debug key and uses
+# the package name com.movtery.zalithlauncher.v2.dark (installs side by side with the official app).
+
 on:
   push:
     branches:
-      - '**'
+      - main
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   Build:
     uses: ./.github/workflows/build.yml
     with:
-      variant: Debug
+      variant: Release
     secrets:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
       LEGAL_DOCS_TOKEN: ${{ secrets.LEGAL_DOCS_TOKEN }}
+
+  Publish:
+    needs: Build
+    runs-on: ubuntu-latest
+    if: success()
+    steps:
+      - name: Download APKs
+        uses: actions/download-artifact@v8
+        with:
+          path: ./artifacts
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p apks
+          find ./artifacts -name "*.apk" -type f -exec cp {} ./apks/ \;
+          ls -la apks
+          test "$(ls apks | wc -l)" -gt 0
+          tag="dark-build-${GITHUB_RUN_NUMBER}"
+          sha="${GITHUB_SHA::7}"
+          gh release create "$tag" apks/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Zalith Launcher 2 Dark build ${GITHUB_RUN_NUMBER} (${sha})" \
+            --notes "Automated Release build from commit ${GITHUB_SHA}. Use the arm64-v8a APK on a 64-bit ARM phone. Signed with the public debug key, package com.movtery.zalithlauncher.v2.dark. Untested on a real device."

@@ -985,9 +985,6 @@
     <string name="cape_name_zombie_horse">Ngựa zombie</string>
     <string name="control_editor_special_joystick_style_delete_title">Xóa kiểu cần</string>
     <string name="control_editor_special_joystick_style_joystick_color">Màu cần</string>
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Màu cần (có thể khóa)</string>
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Màu cần (đã khóa)</string>
-    <string name="control_editor_special_joystick_style_lock_mark_color">Màu mốc khóa</string>
     <string name="control_editor_special_joystick_style_background_rounded_corner">Bo góc nền</string>
     <string name="control_editor_special_joystick_style_joystick_rounded_corner">Bo góc cần</string>
     <string name="control_editor_special_joystick_style_joystick_size">Kích thước cần</string>
@@ -1188,8 +1185,6 @@
     <string name="control_editor_edit_size_joystick">Kích cỡ cần điều khiển</string>
     <string name="control_editor_edit_category_joystick_events">Sửa nhóm sự kiện joystick</string>
     <string name="control_editor_edit_joystick_dead_zone">Vùng chết</string>
-    <string name="control_editor_edit_joystick_lock_threshold">Mốc khoá hướng</string>
-    <string name="control_editor_edit_joystick_can_lock">Cho phép khóa joystick</string>
     <string name="control_editor_edit_joystick_trigger_mode">Kiểu kích hoạt</string>
     <string name="control_editor_edit_joystick_trigger_mode_drag">Kéo để kích hoạt</string>
     <string name="control_editor_edit_joystick_trigger_mode_touch">Chạm để kích hoạt</string>
@@ -1242,10 +1237,6 @@
     <string name="guide_joystick_events_welcome_text">Mỗi hướng của cần điều khiển đều có thể thiết lập sự kiện kích hoạt riêng</string>
     <string name="guide_joystick_events_direction_title">Cần điều khiển có 8 hướng có thể kích hoạt</string>
     <string name="guide_joystick_events_direction_text">Khi đẩy cần điều khiển vào vùng tương ứng, sự kiện được gắn với hướng đó sẽ được kích hoạt</string>
-    <string name="guide_joystick_events_lock_text1">Ngay phía trên cần điều khiển có một vùng nhận diện: khi đẩy cần, chỉ cần trượt ngón tay vào vùng cụ thể là sẽ kích hoạt “Cho phép khóa joystick”</string>
-    <string name="guide_joystick_events_lock_text2">Bạn có thể bật/tắt “Cho phép khóa joystick” trong “Cấu hình cần”, đồng thời điều chỉnh khoảng cách của vùng kích hoạt này tại đó</string>
-    <string name="guide_joystick_events_lock_text3">Chỉ cần ngón tay đi vào vùng có thể khóa, cần điều khiển sẽ kích hoạt “Lock Events”; khi “Cho phép khóa joystick” đang tắt thì không có hiệu lực</string>
-    <string name="guide_joystick_events_lock_text4">Hãy nhấn vào nút để chỉnh sửa sự kiện kích hoạt</string>
     <string name="guide_joystick_events_events_text1">Các sự kiện có thể kích hoạt giống hệt nút thông thường, độ tự do rất cao</string>
     <string name="guide_joystick_events_events_text2">Nếu chỉ muốn dùng để điều khiển trò chơi, chỉ cần chỉnh sửa kết hợp phím thực tế trong mục “Phím”</string>
     <string name="duration_format">%s Ngày %s Giờ %s Phút</string>
@@ -1385,7 +1376,6 @@
     <string name="settings_launcher_mirror_game_source_title">Nguồn tải xuống trò chơi</string>
     <string name="settings_launcher_mirror_addon_platform_source_title">Nguồn tải xuống Mod</string>
     <string name="settings_launcher_mirror_auto">Tự động</string>
-    <string name="control_editor_edit_joystick_lock_events">Sự kiện khóa</string>
     <string name="control_editor_edit_joystick_select_area">Chọn khu vực để chỉnh sửa sự kiện</string>
     <string name="control_editor_edit_joystick_style_list">Danh sách kiểu cần điều khiển</string>
     <string name="control_editor_edit_joystick_style_list_empty">Hiện tại không có kiểu cần điều khiển nào trong bố cục điều khiển</string>

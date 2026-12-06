@@ -55,30 +55,6 @@ fun clickEventsProvider(data: ObservableNormalData): ObservableClickEventsProvid
 }
 
 /**
- * 为摇杆控件创建锁定状态触发事件编辑提供其
- */
-fun joystickLockEventsProvider(data: ObservableJoystickData): ObservableClickEventsProvider {
-    return object : ObservableClickEventsProvider() {
-        override val clickEvents: List<ClickEvent>
-            get() = data.lockEvents
-        override fun onRemoveAllEvents(events: List<ClickEvent>) {
-            events.forEach { event ->
-                data.removeLockEvent { it == event }
-            }
-        }
-        override fun onRemoveAllEvents(type: ClickEvent.Type) {
-            data.removeLockEvent { it.type == type }
-        }
-        override fun onAddEvent(event: ClickEvent) {
-            data.addLockEvent(event)
-        }
-        override fun onRemoveEvent(event: ClickEvent) {
-            data.removeLockEvent { it == event }
-        }
-    }
-}
-
-/**
  * 为摇杆控件创建方向触发事件编辑提供其
  */
 fun joystickDirectionEventsProvider(

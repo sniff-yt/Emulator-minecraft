@@ -547,13 +547,7 @@
                         "x": 1121,
                         "y": 7953
                     },
-                    "sizePercentage": 3417,
-                    "lockEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_LEFT_CONTROL"
-                        }
-                    ]
+                    "sizePercentage": 3417
                 }
             ]
         }

@@ -2438,18 +2438,12 @@
     <string name="control_editor_edit_size_joystick">Joystick Size</string>
     <!-- Slider in the joystick config tab for the dead zone size -->
     <string name="control_editor_edit_joystick_dead_zone">Dead Zone</string>
-    <!-- Slider in the joystick config tab for the forward lock threshold -->
-    <string name="control_editor_edit_joystick_lock_threshold">Lock Threshold</string>
-    <!-- Switch in the joystick config tab enabling the forward direction lock -->
-    <string name="control_editor_edit_joystick_can_lock">Forward Lock</string>
     <!-- Selector in the joystick config tab for how the joystick is triggered -->
     <string name="control_editor_edit_joystick_trigger_mode">Trigger Mode</string>
     <!-- Joystick trigger mode option, shown in the joystick config tab -->
     <string name="control_editor_edit_joystick_trigger_mode_drag">Drag Trigger</string>
     <!-- Joystick trigger mode option, shown in the joystick config tab -->
     <string name="control_editor_edit_joystick_trigger_mode_touch">Touch Trigger</string>
-    <!-- Button beside the joystick diagram opening the events of the forward lock state -->
-    <string name="control_editor_edit_joystick_lock_events">Lock Events</string>
     <!-- Hint in the direction events tab shown until a joystick direction is selected -->
     <string name="control_editor_edit_joystick_select_area">Select an area to edit events</string>
     <!-- Default name given to a newly created control layer -->
@@ -2638,12 +2632,6 @@
     <string name="control_editor_special_joystick_style_delete_title">Delete Joystick Style</string>
     <!-- Color picker item in the joystick style editor for the joystick knob color -->
     <string name="control_editor_special_joystick_style_joystick_color">Joystick Color</string>
-    <!-- Color picker item in the joystick style editor, used while the joystick can be locked forward -->
-    <string name="control_editor_special_joystick_style_joystick_can_lock_color">Joystick Color (Lockable)</string>
-    <!-- Color picker item in the joystick style editor, used while the joystick is locked -->
-    <string name="control_editor_special_joystick_style_joystick_locked_color">Joystick Color (Locked)</string>
-    <!-- Color picker item in the joystick style editor for the forward lock indicator -->
-    <string name="control_editor_special_joystick_style_lock_mark_color">Forward Lock Indicator Color</string>
     <!-- Slider in the joystick style editor controlling the corner radius of the joystick background -->
     <string name="control_editor_special_joystick_style_background_rounded_corner">Background Corner Radius</string>
     <!-- Slider in the joystick style editor controlling the corner radius of the joystick knob -->
@@ -3144,14 +3132,6 @@
     <string name="guide_joystick_events_direction_title">The joystick has 8 directions that can be triggered</string>
     <!-- Body of the guide card about pushing the joystick into an area to trigger its bound events -->
     <string name="guide_joystick_events_direction_text">When you push the joystick into the matching area, the events bound to that direction will be triggered</string>
-    <!-- Body of the guide card about the detection area above the joystick that triggers Forward Lock -->
-    <string name="guide_joystick_events_lock_text1">There is a detection area right above the joystick: while pushing the joystick, slide your finger into that area to trigger \"Forward Lock\"</string>
-    <!-- Body of the guide card about toggling Forward Lock and its trigger distance in Joystick Config -->
-    <string name="guide_joystick_events_lock_text2">\"Forward Lock\" can be toggled in \"Joystick Config\", where you can also adjust the distance of this trigger area</string>
-    <!-- Body of the guide card explaining that entering the lockable area triggers the lock events -->
-    <string name="guide_joystick_events_lock_text3">As long as your finger enters the lockable area, the joystick will trigger \"Lock Events\"; it has no effect when \"Forward Lock\" is off</string>
-    <!-- Closing line of the guide card instructing the user to tap the button to edit trigger events -->
-    <string name="guide_joystick_events_lock_text4">Tap the button to edit its trigger events</string>
     <!-- Body of the guide card explaining that triggerable events are the same as regular buttons -->
     <string name="guide_joystick_events_events_text1">The triggerable events are the same as those of regular buttons, so you have plenty of freedom here</string>
     <!-- Closing line of the guide card about editing actual key bindings in the Key section -->
